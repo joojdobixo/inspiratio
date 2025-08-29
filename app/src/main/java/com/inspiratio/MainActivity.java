@@ -1,8 +1,11 @@
 package com.inspiratio;
 
+import static android.view.View.VISIBLE;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -29,6 +32,7 @@ public class MainActivity extends AppCompatActivity {
 
     };
     private Button btnSortear;
+    private ImageView quotation_mark;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,9 +46,13 @@ public class MainActivity extends AppCompatActivity {
         });
         TextView textView = findViewById(R.id.frase);
         Button btnSortear = findViewById(R.id.btnSortear);
+        ImageView quotation_mark = findViewById(R.id.quotation_mark);
+        ImageView quotation_mark_flipped = findViewById(R.id.quotation_mark_flipped);
         btnSortear.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                quotation_mark.setVisibility(VISIBLE);
+                quotation_mark_flipped.setVisibility(VISIBLE);
                 Random random = new Random();
                 int frase_escolhida = random.nextInt(frases.length);
                 textView.setText(frases[frase_escolhida]);
